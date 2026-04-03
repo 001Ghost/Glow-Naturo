@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Blog Bien-être | Glow Naturo</title>
+  <meta name="description" content="Conseils naturopathie, sophrologie et bien-être. Le blog d'Elisenda Philippe pour prendre soin de vous au quotidien."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <style>
+    .blog-filters { display:flex;flex-wrap:wrap;gap:10px;margin-bottom:48px;justify-content:center; }
+    .filter-btn { padding:8px 20px;border:1.5px solid var(--border);border-radius:40px;font-size:.82rem;font-weight:700;cursor:pointer;transition:all .2s;color:var(--text-mid);background:var(--white); }
+    .filter-btn.active, .filter-btn:hover { border-color:var(--green);background:var(--green);color:var(--white); }
+    .blog-full-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:32px; }
+    .blog-full-grid .blog-card--featured { grid-column:1/-1; }
+    .blog-card--featured { display:grid;grid-template-columns:1fr 1fr;gap:0; }
+    .blog-card--featured .blog-card__img { aspect-ratio:16/9;height:100%;object-fit:cover; }
+    .blog-card--featured .blog-card__body { padding:40px; }
+    .blog-card--featured .blog-card__title { font-size:1.7rem; }
+    .blog-no-results { text-align:center;padding:64px;color:var(--text-light);grid-column:1/-1; }
+    @media(max-width:860px){ .blog-full-grid{grid-template-columns:1fr;} .blog-card--featured{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+  <div id="navbar-mount"></div>
+
+  <section class="page-hero page-hero--centered">
+    <div class="container">
+      <div class="page-hero__inner">
+        <div class="page-hero__content">
+          <div class="breadcrumb"><a href="index.html">Accueil</a><span>/</span><span>Blog</span></div>
+          <span class="tag">Le Blog</span>
+          <h1>Conseils bien-être<br>&amp; inspiration</h1>
+          <p>Articles, techniques et réflexions pour prendre soin de vous — corps, esprit, alimentation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <!-- Filtres par catégorie -->
+      <div class="blog-filters" id="blog-filters"></div>
+      <!-- Grille articles -->
+      <div class="blog-full-grid" id="blog-grid"></div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="section section--alt">
+    <div class="container" style="max-width:640px;text-align:center;">
+      <span class="tag">Ne rien manquer</span>
+      <h2 style="margin-bottom:16px;">Recevez les nouveaux articles<br>directement dans votre boîte mail</h2>
+      <form id="newsletter-form" style="display:flex;gap:12px;margin-top:28px;flex-wrap:wrap;justify-content:center;" novalidate>
+        <input type="email" class="form-input" name="email" placeholder="Votre adresse e-mail" required style="max-width:300px;flex:1;" aria-label="Email"/>
+        <button type="submit" class="btn btn--gold">S'abonner</button>
+      </form>
+    </div>
+  </section>
+
+  <div id="footer-mount"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/components.js"></script>
+  <script>
+    const cfg = SITE_CONFIG;
+    const articles = cfg.blog;
+
+    // Build filter list
+    const categories = ['Tous', ...new Set(articles.map(a => a.category))];
+    document.getElementById('blog-filters').innerHTML = categories.map((c,i) =>
+      `<button class="filter-btn${i===0?' active':''}" data-cat="${c}">${c}</button>`
+    ).join('');
+
+    function renderArticles(cat) {
+      const filtered = cat === 'Tous' ? articles : articles.filter(a => a.category === cat);
+      const grid = document.getElementById('blog-grid');
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="blog-no-results">Aucun article dans cette catégorie.</div>`;
+        return;
+      }
+      grid.innerHTML = filtered.map((a, i) => {
+        const featured = i === 0 && cat === 'Tous';
+        return `
+          <article class="blog-card${featured ? ' blog-card--featured' : ''} reveal">
+            <div class="blog-card__img-wrap">
+              <img class="blog-card__img" src="${a.image}" alt="${a.title}" loading="${i<3?'eager':'lazy'}" width="600" height="${featured?338:225}"/>
+            </div>
+            <div class="blog-card__body">
+              <div class="blog-card__category">${a.category}</div>
+              <h2 class="blog-card__title"><a href="blog-${a.slug}.html">${a.title}</a></h2>
+              <p class="blog-card__excerpt">${a.excerpt}</p>
+              <div class="blog-card__meta">
+                <span>📅 ${new Date(a.date).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})}</span>
+                <span>⏱ ${a.readTime}</span>
+              </div>
+              <a href="blog-${a.slug}.html" class="btn btn--outline btn--sm" style="margin-top:18px;">Lire l'article →</a>
+            </div>
+          </article>
+        `;
+      }).join('');
+      setTimeout(initReveal, 30);
+    }
+
+    renderArticles('Tous');
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderArticles(btn.dataset.cat);
+      });
+    });
+
+    renderNavbar('blog');
+    renderFooter();
+    setTimeout(initReveal, 50);
+  </script>
+</body>
+</html>

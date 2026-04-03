@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title id="meta-title">Glow Naturo</title>
+  <meta name="description" id="meta-desc" content=""/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="https://www.glownaturo.com"/>
+  <meta property="og:image" content="https://www.glownaturo.com/og-image.jpg"/>
+  <link rel="canonical" href="https://www.glownaturo.com/"/>
+  <script type="application/ld+json" id="schema-org"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <style>
+    /* ── HERO ──────────────────────────────────── */
+    .hero {
+      min-height: 100svh; padding-top: var(--nav-h);
+      display: grid; grid-template-columns: 1fr 1fr;
+      background: var(--cream); position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content:''; position:absolute; top:-80px; right:-80px;
+      width:600px; height:600px; border-radius:50%;
+      background: radial-gradient(circle, rgba(74,124,89,.06) 0%, transparent 70%);
+      pointer-events:none;
+    }
+    .hero__content {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 80px 48px 80px 0;
+    }
+    .hero__eyebrow { display:flex; align-items:center; gap:12px; margin-bottom:28px; }
+    .hero__eyebrow-line { width:40px; height:1.5px; background:var(--gold); }
+    .hero__eyebrow-text { font-size:.72rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); }
+    .hero h1 { color:var(--text); margin-bottom:22px; }
+    .hero h1 em { color:var(--green); font-style:italic; }
+    .hero__sub { font-size:1.08rem; color:var(--text-mid); line-height:1.78; max-width:460px; margin-bottom:38px; }
+    .hero__ctas { display:flex; flex-wrap:wrap; gap:14px; margin-bottom:56px; }
+    .hero__stats { display:flex; gap:36px; flex-wrap:wrap; }
+    .hero__stat strong { display:block; font-family:var(--font-title); font-size:2.2rem; font-weight:500; color:var(--green); line-height:1; }
+    .hero__stat span { font-size:.7rem; color:var(--text-light); font-weight:400; letter-spacing:.06em; margin-top:3px; display:block; }
+    .hero__visual { position:relative; min-height:560px; }
+    .hero__img { width:100%; height:100%; object-fit:cover; object-position:center top; }
+    .hero__badge {
+      position:absolute; bottom:48px; left:-28px;
+      background:var(--white); border-radius:var(--radius);
+      padding:20px 24px; box-shadow:var(--shadow-lg); max-width:220px;
+    }
+    .hero__badge-stars { color:var(--gold); font-size:.95rem; letter-spacing:2px; margin-bottom:6px; }
+    .hero__badge p { font-size:.78rem; color:var(--text-mid); line-height:1.4; }
+    .hero__badge strong { color:var(--text); font-size:.88rem; }
+
+    /* ── SERVICES GRID ────────────────────────── */
+    .services-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; }
+
+    /* ── ABOUT SECTION ────────────────────────── */
+    .about-split { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+    .about__img-wrap { position:relative; }
+    .about__img { width:100%; aspect-ratio:3/4; object-fit:cover; object-position:center top; border-radius:var(--radius-lg); }
+    .about__float {
+      position:absolute; top:-20px; right:-20px;
+      background:var(--gold); color:var(--white); border-radius:var(--radius);
+      padding:20px 24px; text-align:center;
+    }
+    .about__float strong { display:block; font-family:var(--font-title); font-size:2.3rem; font-weight:500; line-height:1; }
+    .about__float span { font-size:.68rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; opacity:.85; }
+    .about__pills { display:flex; flex-wrap:wrap; gap:10px; margin:24px 0 32px; }
+    .about__pill { font-size:.78rem; font-weight:700; letter-spacing:.06em; padding:7px 16px; border-radius:40px; border:1.5px solid var(--green); color:var(--green); }
+
+    /* ── MOTIFS ───────────────────────────────── */
+    .motifs-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+    .motif-item { display:flex; align-items:center; gap:10px; background:var(--white); border-radius:var(--radius); padding:16px; border:1px solid var(--border); transition:border-color .2s,box-shadow .2s; }
+    .motif-item:hover { border-color:var(--green); box-shadow:var(--shadow-sm); }
+    .motif-item::before { content:''; width:7px; height:7px; border-radius:50%; background:var(--green); flex-shrink:0; }
+    .motif-item span { font-size:.88rem; color:var(--text-mid); }
+
+    /* ── B2B ──────────────────────────────────── */
+    .b2b-block {
+      border-radius:var(--radius-xl);
+      background:linear-gradient(135deg,var(--green) 0%,var(--green-dark) 100%);
+      padding:64px 72px; display:grid; grid-template-columns:1fr auto; gap:48px; align-items:center;
+      position:relative; overflow:hidden;
+    }
+    .b2b-block::after { content:'🌿'; position:absolute; right:200px; top:50%; transform:translateY(-50%); font-size:9rem; opacity:.07; pointer-events:none; }
+    .b2b-block h2 { color:var(--white); margin-bottom:14px; }
+    .b2b-block p { color:rgba(255,255,255,.72); max-width:480px; line-height:1.75; }
+    .b2b-pills { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; }
+    .b2b-pill { font-size:.72rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; padding:6px 14px; border-radius:40px; background:rgba(255,255,255,.14); color:rgba(255,255,255,.82); }
+
+    /* ── NEWSLETTER ───────────────────────────── */
+    .newsletter-block { background:var(--gold-light); border-radius:var(--radius-xl); padding:64px 72px; display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; }
+    .newsletter-block h2 { margin-bottom:14px; }
+    .newsletter-form { display:flex; flex-direction:column; gap:14px; }
+    .nl-note { font-size:.72rem; color:var(--text-light); text-align:center; }
+
+    /* ── BLOG PREVIEW ─────────────────────────── */
+    .blog-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
+
+    /* ── RESPONSIVE ───────────────────────────── */
+    @media(max-width:1024px){ .services-grid{ grid-template-columns:repeat(2,1fr); } .motifs-grid{grid-template-columns:repeat(2,1fr);} }
+    @media(max-width:860px){
+      .hero { grid-template-columns:1fr; min-height:auto; }
+      .hero__content { padding:60px 0 40px; order:2; }
+      .hero__visual { min-height:320px; margin:0 -24px; order:1; }
+      .hero__badge { display:none; }
+      .about-split { grid-template-columns:1fr; gap:40px; }
+      .about__float { top:-14px; right:10px; }
+      .about__img { aspect-ratio:4/3; }
+      .b2b-block { grid-template-columns:1fr; padding:48px 32px; gap:28px; text-align:center; }
+      .b2b-block::after { display:none; }
+      .b2b-pills { justify-content:center; }
+      .newsletter-block { grid-template-columns:1fr; padding:48px 32px; gap:32px; }
+      .blog-grid { grid-template-columns:1fr; }
+    }
+    @media(max-width:540px){ .services-grid{grid-template-columns:1fr;} .motifs-grid{grid-template-columns:1fr;} .hero__stats{gap:20px;} }
+  </style>
+</head>
+<body>
+  <div id="navbar-mount"></div>
+
+  <!-- ── HERO ──────────────────────────────────────────────── -->
+  <section class="hero" id="hero" aria-label="Présentation Glow Naturo">
+    <div class="hero__content container">
+      <div class="hero__eyebrow">
+        <div class="hero__eyebrow-line"></div>
+        <span class="hero__eyebrow-text" id="hero-location"></span>
+      </div>
+      <h1 id="hero-title">Rayonner,<br>de l'<em>intérieur</em><br>à l'extérieur</h1>
+      <p class="hero__sub" id="hero-sub"></p>
+      <div class="hero__ctas">
+        <a id="hero-rdv" href="#" target="_blank" rel="noopener" class="btn btn--primary btn--lg">📅 Prendre Rendez-vous</a>
+        <a href="services.html" class="btn btn--outline btn--lg">Découvrir mes services</a>
+      </div>
+      <div class="hero__stats" id="hero-stats"></div>
+    </div>
+    <div class="hero__visual">
+      <img id="hero-img" src="" alt="" class="hero__img" width="600" height="800" loading="eager" fetchpriority="high"/>
+      <div class="hero__badge">
+        <div class="hero__badge-stars">★★★★★</div>
+        <p><strong>Patients satisfaits</strong><br>«&nbsp;Une approche douce et très professionnelle.&nbsp;»</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CITATION ───────────────────────────────────────────── -->
+  <div class="quote-banner">
+    <div class="container">
+      <blockquote>
+        «&nbsp;Soigne ton cerveau, et ton cerveau prendra soin de ton existence.<br>Soigne ton cœur, et ton cœur prendra soin de ta vie.&nbsp;»
+        <cite>— Alphonso Caycedo, créateur de la Sophrologie</cite>
+      </blockquote>
+    </div>
+  </div>
+
+  <!-- ── SERVICES ───────────────────────────────────────────── -->
+  <section class="section" id="services" aria-labelledby="services-h2">
+    <div class="container">
+      <header class="section-header reveal">
+        <span class="tag">Mes Expertises</span>
+        <h2 id="services-h2">Un accompagnement holistique<br>à votre mesure</h2>
+        <p>Quatre approches complémentaires pour un équilibre durable — corps, émotions et alimentation.</p>
+      </header>
+      <div class="services-grid" id="services-grid"></div>
+      <div style="text-align:center;margin-top:48px;" class="reveal">
+        <a href="services.html" class="btn btn--outline">Voir toutes les prestations</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── À PROPOS ───────────────────────────────────────────── -->
+  <section class="section section--alt" aria-labelledby="about-h2">
+    <div class="container">
+      <div class="about-split">
+        <div class="about__img-wrap reveal-left">
+          <img id="about-img" src="" alt="" class="about__img" width="480" height="640" loading="lazy"/>
+          <div class="about__float">
+            <strong id="about-years"></strong>
+            <span>ans en finance<br>avant la vocation</span>
+          </div>
+        </div>
+        <div class="reveal-right">
+          <span class="tag">De Vous à Moi</span>
+          <h2 id="about-h2">Businesswoman devenue<br>thérapeute du bien-être</h2>
+          <p id="about-bio-short" style="color:var(--text-mid);line-height:1.8;margin-bottom:16px;"></p>
+          <p id="about-bio-long" style="color:var(--text-mid);line-height:1.8;margin-bottom:24px;"></p>
+          <div class="about__pills" id="about-certs"></div>
+          <a id="about-rdv" href="#" target="_blank" rel="noopener" class="btn btn--primary">Réserver une séance découverte</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── MOTIFS ─────────────────────────────────────────────── -->
+  <section class="section" aria-labelledby="motifs-h2">
+    <div class="container">
+      <header class="section-header reveal">
+        <span class="tag">Pour qui ?</span>
+        <h2 id="motifs-h2">Motifs de consultation</h2>
+        <p>Quel que soit votre défi — physique, émotionnel ou professionnel — je suis là pour vous accompagner.</p>
+      </header>
+      <div class="motifs-grid" id="motifs-grid"></div>
+    </div>
+  </section>
+
+  <!-- ── TÉMOIGNAGES ────────────────────────────────────────── -->
+  <section class="section section--alt" aria-labelledby="temoignages-h2">
+    <div class="container">
+      <header class="section-header reveal">
+        <span class="tag">Témoignages</span>
+        <h2 id="temoignages-h2">Ce qu'ils disent de leur parcours</h2>
+      </header>
+      <div class="carousel-wrap">
+        <div class="carousel-track" id="testimonials-track"></div>
+      </div>
+      <div class="carousel-nav" id="testimonials-nav"></div>
+    </div>
+  </section>
+
+  <!-- ── B2B ────────────────────────────────────────────────── -->
+  <section class="section" aria-labelledby="b2b-h2">
+    <div class="container">
+      <div class="b2b-block reveal">
+        <div>
+          <span class="tag tag--green">Pour les Entreprises</span>
+          <h2 id="b2b-h2">Le bien-être au cœur<br>de votre performance</h2>
+          <p id="b2b-desc"></p>
+          <div class="b2b-pills" id="b2b-pills"></div>
+        </div>
+        <div>
+          <a id="b2b-cta" href="entreprise.html" class="btn btn--white-outline btn--lg">En savoir plus</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── BLOG ───────────────────────────────────────────────── -->
+  <section class="section section--alt" aria-labelledby="blog-h2">
+    <div class="container">
+      <header class="section-header reveal">
+        <span class="tag">Le Blog</span>
+        <h2 id="blog-h2">Conseils bien-être &amp; inspiration</h2>
+        <p>Articles, techniques et réflexions pour prendre soin de vous au quotidien.</p>
+      </header>
+      <div class="blog-grid" id="blog-grid"></div>
+      <div style="text-align:center;margin-top:48px;" class="reveal">
+        <a href="blog.html" class="btn btn--outline">Voir tous les articles</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── NEWSLETTER ─────────────────────────────────────────── -->
+  <section class="section" aria-labelledby="nl-h2">
+    <div class="container">
+      <div class="newsletter-block reveal">
+        <div>
+          <span class="tag">Cadeau Offert</span>
+          <h2 id="nl-h2">Recevez mon guide<br>«&nbsp;5 techniques anti-stress<br>en 5 min&nbsp;»</h2>
+          <p style="color:var(--text-mid);line-height:1.75;margin-top:14px;">Conseils mensuels bien-être directement dans votre boîte mail. Désabonnement en 1 clic.</p>
+        </div>
+        <form class="newsletter-form" id="newsletter-form" novalidate>
+          <input type="text" class="form-input" placeholder="Votre prénom" name="prenom" aria-label="Prénom"/>
+          <input type="email" class="form-input" placeholder="Votre adresse e-mail" name="email" required aria-label="Email"/>
+          <button type="submit" class="btn btn--gold">Recevoir le guide gratuitement 🎁</button>
+          <p class="nl-note">🔒 Vos données sont protégées · Désabonnement immédiat</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FAQ ────────────────────────────────────────────────── -->
+  <section class="section section--alt" aria-labelledby="faq-h2">
+    <div class="container" style="max-width:760px;">
+      <header class="section-header reveal">
+        <span class="tag">FAQ</span>
+        <h2 id="faq-h2">Questions fréquentes</h2>
+      </header>
+      <div id="faq-container"></div>
+    </div>
+  </section>
+
+  <!-- ── CTA RDV ─────────────────────────────────────────────── -->
+  <section class="section section--green" aria-labelledby="rdv-h2" style="text-align:center;">
+    <div class="container">
+      <span class="tag tag--green">Prêt(e) à commencer ?</span>
+      <h2 id="rdv-h2" style="color:var(--white);margin-bottom:18px;">Commençons votre parcours<br>bien-être ensemble</h2>
+      <p style="color:rgba(255,255,255,.72);max-width:480px;margin:0 auto 36px;line-height:1.75;">Séance découverte disponible en présentiel à Levallois-Perret ou en visioconférence.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;">
+        <a id="cta-rdv" href="#" target="_blank" rel="noopener" class="btn btn--white btn--lg">📅 Réserver en ligne</a>
+        <a id="cta-tel" href="#" class="btn btn--white-outline btn--lg">📞 Nous appeler</a>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-mount"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/components.js"></script>
+  <script>
+    // ── Injecter le contenu depuis config.js ──────────────────
+    const cfg = SITE_CONFIG;
+
+    // SEO
+    document.title = cfg.seo.home.title;
+    document.getElementById('meta-title').textContent = cfg.seo.home.title;
+    document.getElementById('meta-desc').setAttribute('content', cfg.seo.home.description);
+
+    // Schema.org LocalBusiness
+    document.getElementById('schema-org').textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": cfg.site.name,
+      "description": cfg.site.description,
+      "url": cfg.site.url,
+      "telephone": cfg.contact.phoneTel,
+      "email": cfg.contact.email,
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": cfg.contact.address,
+        "addressLocality": cfg.contact.city,
+        "postalCode": cfg.contact.postalCode,
+        "addressCountry": "FR"
+      },
+      "openingHours": cfg.contact.hoursSchema,
+      "priceRange": "€€"
+    });
+
+    // Hero
+    document.getElementById('hero-location').textContent = cfg.contact.city + ' · ' + cfg.contact.postalCode;
+    document.getElementById('hero-sub').textContent = cfg.practitioner.title + '. ' + cfg.practitioner.shortBio;
+    document.getElementById('hero-img').src = cfg.practitioner.photoHero;
+    document.getElementById('hero-img').alt = 'Elisenda Philippe — ' + cfg.practitioner.title;
+    document.getElementById('hero-rdv').href = cfg.booking.url;
+    document.getElementById('hero-stats').innerHTML = cfg.stats.map(s =>
+      `<div class="hero__stat"><strong>${s.value}</strong><span>${s.label}</span></div>`
+    ).join('');
+
+    // About
+    document.getElementById('about-img').src = cfg.practitioner.photo;
+    document.getElementById('about-img').alt = cfg.practitioner.name;
+    document.getElementById('about-years').textContent = cfg.practitioner.yearsExperience;
+    document.getElementById('about-bio-short').textContent = cfg.practitioner.shortBio;
+    document.getElementById('about-bio-long').textContent = cfg.practitioner.longBio;
+    document.getElementById('about-rdv').href = cfg.booking.url;
+    document.getElementById('about-certs').innerHTML = cfg.practitioner.certifications.slice(0,4).map(c =>
+      `<span class="about__pill">${c}</span>`
+    ).join('');
+
+    // Services
+    document.getElementById('services-grid').innerHTML = cfg.services.map((s,i) => `
+      <article class="card reveal delay-${i+1}">
+        <div class="card__icon">${s.emoji}</div>
+        <h3>${s.title}</h3>
+        <p>${s.shortDesc}</p>
+        <a href="${s.id}.html" style="display:inline-flex;align-items:center;gap:6px;margin-top:20px;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green);" class="card-link">En savoir plus →</a>
+      </article>
+    `).join('');
+
+    // Motifs
+    document.getElementById('motifs-grid').innerHTML = cfg.motifs.map(m =>
+      `<div class="motif-item reveal"><span>${m}</span></div>`
+    ).join('');
+
+    // B2B
+    document.getElementById('b2b-desc').textContent = cfg.enterprise.subtitle;
+    document.getElementById('b2b-pills').innerHTML = cfg.enterprise.services.map(s =>
+      `<span class="b2b-pill">${s.icon} ${s.title}</span>`
+    ).join('');
+
+    // CTA section
+    document.getElementById('cta-rdv').href = cfg.booking.url;
+    document.getElementById('cta-tel').href = 'tel:' + cfg.contact.phoneTel;
+
+    // Render shared components
+    renderNavbar('home');
+    renderTestimonials('testimonials-track');
+    initCarousel('testimonials-track', 'testimonials-nav');
+    renderBlogCards('blog-grid', 3);
+    renderFAQ('faq-container');
+    renderFooter();
+
+    // Re-init reveal after dynamic rendering
+    setTimeout(initReveal, 50);
+  </script>
+</body>
+</html>

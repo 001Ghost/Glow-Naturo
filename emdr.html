@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title id="page-title">Service | Glow Naturo</title>
+  <meta name="description" id="page-desc" content=""/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <style>
+    .service-hero { display:grid;grid-template-columns:1fr 1fr;gap:0;min-height:520px; }
+    .service-hero__content {
+      background:var(--cream);
+      padding:calc(var(--nav-h) + 64px) 64px 64px 0;
+      display:flex;flex-direction:column;justify-content:center;
+    }
+    .service-hero__img { width:100%;height:100%;object-fit:cover; }
+
+    .benefits-grid { display:grid;grid-template-columns:repeat(2,1fr);gap:16px; }
+    .benefit-item { display:flex;align-items:flex-start;gap:14px;padding:20px;background:var(--white);border:1px solid var(--border);border-radius:var(--radius); }
+    .benefit-check { color:var(--green);font-weight:700;font-size:1.1rem;flex-shrink:0;margin-top:1px; }
+    .benefit-item p { font-size:.92rem;color:var(--text-mid);line-height:1.55; }
+
+    .indications-chips { display:flex;flex-wrap:wrap;gap:10px; }
+    .indication-chip { padding:8px 18px;background:var(--green-light);color:var(--green);border-radius:40px;font-size:.82rem;font-weight:700; }
+
+    .price-block { background:var(--gold-light);border-radius:var(--radius-xl);padding:40px;text-align:center; }
+    .price-block h3 { margin-bottom:10px; }
+    .price-block .price { font-family:var(--font-title);font-size:2.5rem;font-weight:500;color:var(--gold);line-height:1;margin-bottom:8px; }
+    .price-block .duration { font-size:.85rem;color:var(--text-light);margin-bottom:24px; }
+
+    .content-split { display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start; }
+    .other-services { display:grid;grid-template-columns:repeat(3,1fr);gap:20px; }
+
+    @media(max-width:860px){
+      .service-hero{grid-template-columns:1fr;}
+      .service-hero__content{padding:calc(var(--nav-h) + 40px) 0 40px;}
+      .service-hero__img-wrap{display:none;}
+      .benefits-grid{grid-template-columns:1fr;}
+      .content-split{grid-template-columns:1fr;gap:40px;}
+      .other-services{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+  <div id="navbar-mount"></div>
+
+  <!-- Hero -->
+  <div class="service-hero">
+    <div class="service-hero__content container">
+      <div class="breadcrumb"><a href="index.html">Accueil</a><span>/</span><a href="services.html">Services</a><span>/</span><span id="breadcrumb-title"></span></div>
+      <span class="tag" id="hero-tagline"></span>
+      <h1 id="hero-title" style="margin-bottom:20px;"></h1>
+      <p id="hero-desc" style="color:var(--text-mid);font-size:1.05rem;line-height:1.78;max-width:480px;margin-bottom:32px;"></p>
+      <div style="display:flex;flex-wrap:wrap;gap:14px;">
+        <a id="hero-rdv" href="#" target="_blank" rel="noopener" class="btn btn--primary btn--lg">📅 Prendre Rendez-vous</a>
+        <a href="contact.html" class="btn btn--outline btn--lg">Me contacter</a>
+      </div>
+    </div>
+    <div class="service-hero__img-wrap">
+      <img id="hero-img" src="" alt="" class="service-hero__img" width="590" height="520" loading="eager"/>
+    </div>
+  </div>
+
+  <!-- Contenu principal -->
+  <section class="section">
+    <div class="container">
+      <div class="content-split">
+        <div class="reveal-left">
+          <span class="tag">En détail</span>
+          <h2 id="detail-title" style="margin-bottom:20px;"></h2>
+          <p id="detail-desc" style="color:var(--text-mid);line-height:1.8;margin-bottom:32px;"></p>
+          <h3 style="margin-bottom:20px;">Ce que vous en retirez</h3>
+          <div class="benefits-grid" id="benefits-grid"></div>
+        </div>
+        <div class="reveal-right">
+          <h3 style="margin-bottom:20px;">Indications</h3>
+          <div class="indications-chips" id="indications" style="margin-bottom:36px;"></div>
+          <div class="price-block">
+            <h3>Tarif &amp; Durée</h3>
+            <div class="price" id="price-value"></div>
+            <div class="duration" id="price-duration"></div>
+            <a id="price-rdv" href="#" target="_blank" rel="noopener" class="btn btn--gold">Réserver ma séance</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section--alt">
+    <div class="container" style="max-width:760px;">
+      <header class="section-header reveal">
+        <span class="tag">FAQ</span>
+        <h2>Questions fréquentes</h2>
+      </header>
+      <div id="faq-container"></div>
+    </div>
+  </section>
+
+  <!-- Témoignages -->
+  <section class="section">
+    <div class="container">
+      <header class="section-header reveal">
+        <span class="tag">Témoignages</span>
+        <h2>Ils ont franchi le pas</h2>
+      </header>
+      <div class="carousel-wrap">
+        <div class="carousel-track" id="testimonials-track"></div>
+      </div>
+      <div class="carousel-nav" id="testimonials-nav"></div>
+    </div>
+  </section>
+
+  <!-- Autres services -->
+  <section class="section section--alt" aria-labelledby="other-h2">
+    <div class="container">
+      <header class="section-header reveal">
+        <span class="tag">À Découvrir aussi</span>
+        <h2 id="other-h2">Mes autres expertises</h2>
+      </header>
+      <div class="other-services" id="other-services"></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section section--green" style="text-align:center;">
+    <div class="container">
+      <h2 style="color:var(--white);margin-bottom:18px;">Prêt(e) à commencer ?</h2>
+      <p style="color:rgba(255,255,255,.72);max-width:420px;margin:0 auto 32px;line-height:1.75;">Première séance découverte en présentiel ou en visioconférence.</p>
+      <a id="cta-rdv" href="#" target="_blank" rel="noopener" class="btn btn--white btn--lg">📅 Réserver ma séance</a>
+    </div>
+  </section>
+
+  <div id="footer-mount"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/components.js"></script>
+  <script>
+    // Détecter la page courante depuis l'URL
+    const pageId = location.pathname.split('/').pop().replace('.html','');
+    const cfg = SITE_CONFIG;
+    const service = cfg.services.find(s => s.id === pageId) || cfg.services[0];
+
+    // Meta
+    document.getElementById('page-title').textContent = `${service.title} | Glow Naturo`;
+    document.getElementById('page-desc').content = service.shortDesc;
+
+    // Hero
+    document.getElementById('breadcrumb-title').textContent = service.title;
+    document.getElementById('hero-tagline').textContent = service.tagline;
+    document.getElementById('hero-title').textContent = service.title;
+    document.getElementById('hero-desc').textContent = service.shortDesc;
+    document.getElementById('hero-img').src = service.image;
+    document.getElementById('hero-img').alt = service.title;
+    document.getElementById('hero-rdv').href = cfg.booking.url;
+
+    // Detail
+    document.getElementById('detail-title').textContent = service.title + ' — L\'approche';
+    document.getElementById('detail-desc').textContent = service.longDesc;
+    document.getElementById('benefits-grid').innerHTML = service.benefits.map(b =>
+      `<div class="benefit-item"><span class="benefit-check">✓</span><p>${b}</p></div>`
+    ).join('');
+    document.getElementById('indications').innerHTML = service.indications.map(i =>
+      `<span class="indication-chip">${i}</span>`
+    ).join('');
+    document.getElementById('price-value').textContent = service.price;
+    document.getElementById('price-duration').textContent = service.duration;
+    document.getElementById('price-rdv').href = cfg.booking.url;
+    document.getElementById('cta-rdv').href = cfg.booking.url;
+
+    // Other services
+    const others = cfg.services.filter(s => s.id !== pageId);
+    document.getElementById('other-services').innerHTML = others.map((s,i) => `
+      <a href="${s.id}.html" class="card reveal delay-${i+1}" style="display:block;">
+        <div class="card__icon">${s.emoji}</div>
+        <h3>${s.title}</h3>
+        <p>${s.shortDesc.substring(0,90)}…</p>
+      </a>
+    `).join('');
+
+    renderNavbar('services');
+    renderTestimonials('testimonials-track');
+    initCarousel('testimonials-track', 'testimonials-nav');
+    renderFAQ('faq-container');
+    renderFooter();
+    setTimeout(initReveal, 50);
+  </script>
+</body>
+</html>

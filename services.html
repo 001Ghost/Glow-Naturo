@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Mes Services | Glow Naturo</title>
+  <meta name="description" content="Naturopathie, sophrologie, EMDR et coaching à Levallois-Perret. Découvrez les 4 approches complémentaires d'Elisenda Philippe pour votre bien-être."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <style>
+    .services-full-grid { display:grid; grid-template-columns:1fr 1fr; gap:40px; }
+    .service-full-card {
+      background:var(--white); border:1px solid var(--border); border-radius:var(--radius-xl);
+      overflow:hidden; transition:all var(--transition);
+    }
+    .service-full-card:hover { box-shadow:var(--shadow-lg); transform:translateY(-4px); border-color:transparent; }
+    .service-full-card__img { width:100%; aspect-ratio:16/9; object-fit:cover; transition:transform .5s; }
+    .service-full-card:hover .service-full-card__img { transform:scale(1.04); }
+    .service-full-card__img-wrap { overflow:hidden; }
+    .service-full-card__body { padding:36px; }
+    .service-full-card__header { display:flex; align-items:center; gap:16px; margin-bottom:18px; }
+    .service-full-card__icon { width:52px;height:52px;border-radius:50%;background:var(--green-light);display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0; }
+    .service-full-card__body h2 { font-size:1.8rem; margin-bottom:10px; }
+    .service-full-card__tagline { font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold); margin-bottom:16px; }
+    .service-full-card__body p { font-size:.95rem;color:var(--text-mid);line-height:1.75;margin-bottom:20px; }
+    .service-benefits { display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px; }
+    .service-benefit { font-size:.75rem;background:var(--green-light);color:var(--green);padding:5px 12px;border-radius:40px;font-weight:700; }
+    .service-price { font-size:.88rem;color:var(--text-light);margin-bottom:20px; }
+    .service-price strong { color:var(--green); }
+
+    .how-it-works { display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px; }
+    .step { text-align:center;padding:32px 24px; }
+    .step__number { width:48px;height:48px;border-radius:50%;background:var(--green);color:var(--white);font-family:var(--font-title);font-size:1.4rem;font-weight:500;display:flex;align-items:center;justify-content:center;margin:0 auto 18px; }
+    .step h3 { margin-bottom:10px;font-size:1.1rem; }
+    .step p { font-size:.88rem;color:var(--text-mid);line-height:1.65; }
+
+    @media(max-width:860px){ .services-full-grid{grid-template-columns:1fr;} .how-it-works{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+  <div id="navbar-mount"></div>
+
+  <!-- Page Hero -->
+  <section class="page-hero page-hero--centered">
+    <div class="container">
+      <div class="page-hero__inner">
+        <div class="page-hero__content">
+          <div class="breadcrumb"><a href="index.html">Accueil</a><span>/</span><span>Mes Services</span></div>
+          <span class="tag">Mes Expertises</span>
+          <h1>4 approches pour<br>votre bien-être global</h1>
+          <p>Chaque parcours est unique. Je combinerai les approches les plus adaptées à votre situation lors de notre première consultation.</p>
+          <a id="hero-rdv" href="#" target="_blank" rel="noopener" class="btn btn--primary btn--lg">📅 Prendre Rendez-vous</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services détaillés -->
+  <section class="section" aria-labelledby="services-h2">
+    <div class="container">
+      <div class="services-full-grid" id="services-grid"></div>
+    </div>
+  </section>
+
+  <!-- Comment ça se passe -->
+  <section class="section section--alt" aria-labelledby="process-h2">
+    <div class="container">
+      <header class="section-header reveal">
+        <span class="tag">Le Déroulement</span>
+        <h2 id="process-h2">Comment se passe<br>une consultation ?</h2>
+      </header>
+      <div class="how-it-works">
+        <div class="step reveal delay-1">
+          <div class="step__number">1</div>
+          <h3>Premier contact</h3>
+          <p>Réservez en ligne ou appelez-moi. Un échange de 15 min gratuit pour comprendre vos besoins et définir le bon accompagnement.</p>
+        </div>
+        <div class="step reveal delay-2">
+          <div class="step__number">2</div>
+          <h3>Bilan initial</h3>
+          <p>La première séance (1h30) est un bilan approfondi de votre histoire, habitudes de vie et objectifs. Nous construisons votre programme.</p>
+        </div>
+        <div class="step reveal delay-3">
+          <div class="step__number">3</div>
+          <h3>Suivi personnalisé</h3>
+          <p>Des séances régulières adaptées à votre rythme. Je vous accompagne jusqu'à l'atteinte de vos objectifs et l'autonomie.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Témoignages -->
+  <section class="section" aria-labelledby="temoignages-h2">
+    <div class="container">
+      <header class="section-header reveal">
+        <span class="tag">Témoignages</span>
+        <h2 id="temoignages-h2">Ils ont fait confiance<br>à Glow Naturo</h2>
+      </header>
+      <div class="carousel-wrap">
+        <div class="carousel-track" id="testimonials-track"></div>
+      </div>
+      <div class="carousel-nav" id="testimonials-nav"></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section--alt">
+    <div class="container" style="max-width:760px;">
+      <header class="section-header reveal">
+        <span class="tag">FAQ</span>
+        <h2>Questions fréquentes</h2>
+      </header>
+      <div id="faq-container"></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section section--green" style="text-align:center;">
+    <div class="container">
+      <span class="tag tag--green">Passez à l'action</span>
+      <h2 style="color:var(--white);margin-bottom:18px;">Prêt(e) à transformer<br>votre bien-être ?</h2>
+      <a id="cta-rdv" href="#" target="_blank" rel="noopener" class="btn btn--white btn--lg">📅 Réserver ma séance découverte</a>
+    </div>
+  </section>
+
+  <div id="footer-mount"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/components.js"></script>
+  <script>
+    const cfg = SITE_CONFIG;
+    document.getElementById('hero-rdv').href = cfg.booking.url;
+    document.getElementById('cta-rdv').href = cfg.booking.url;
+
+    // Render service cards
+    document.getElementById('services-grid').innerHTML = cfg.services.map((s,i) => `
+      <article class="service-full-card reveal delay-${(i%2)+1}">
+        <div class="service-full-card__img-wrap">
+          <img src="${s.image}" alt="${s.title}" class="service-full-card__img" loading="lazy" width="600" height="338"/>
+        </div>
+        <div class="service-full-card__body">
+          <div class="service-full-card__header">
+            <div class="service-full-card__icon">${s.emoji}</div>
+            <div>
+              <div class="service-full-card__tagline">${s.tagline}</div>
+              <h2>${s.title}</h2>
+            </div>
+          </div>
+          <p>${s.longDesc}</p>
+          <div class="service-benefits">
+            ${s.benefits.map(b => `<span class="service-benefit">✓ ${b}</span>`).join('')}
+          </div>
+          <p class="service-price">⏱ ${s.duration} · <strong>${s.price}</strong></p>
+          <a href="${s.id}.html" class="btn btn--primary">En savoir plus</a>
+        </div>
+      </article>
+    `).join('');
+
+    renderNavbar('services');
+    renderTestimonials('testimonials-track');
+    initCarousel('testimonials-track', 'testimonials-nav');
+    renderFAQ('faq-container');
+    renderFooter();
+    setTimeout(initReveal, 50);
+  </script>
+</body>
+</html>

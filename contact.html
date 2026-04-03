@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Contact & Rendez-vous | Glow Naturo</title>
+  <meta name="description" content="Prenez rendez-vous avec Elisenda Philippe, sophrologue et naturopathe à Levallois-Perret. Consultation en présentiel ou en visioconférence."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <style>
+    .contact-grid { display:grid;grid-template-columns:1fr 1.4fr;gap:72px;align-items:start; }
+    .contact-info-block { background:var(--cream);border-radius:var(--radius-xl);padding:48px 36px; }
+    .contact-info-block h2 { margin-bottom:8px; }
+    .contact-info-block > p { color:var(--text-mid);line-height:1.75;margin-bottom:36px; }
+    .info-list { display:flex;flex-direction:column;gap:24px;margin-bottom:36px; }
+    .info-item { display:flex;align-items:flex-start;gap:16px; }
+    .info-icon { width:44px;height:44px;border-radius:50%;background:var(--green-light);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0; }
+    .info-item h4 { font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:4px; }
+    .info-item p, .info-item a { font-size:.95rem;color:var(--text-mid);line-height:1.6; }
+    .info-item a:hover { color:var(--green); }
+    .social-row { display:flex;gap:10px;margin-top:28px; }
+    .social-btn { display:flex;align-items:center;gap:8px;padding:10px 18px;border:1.5px solid var(--border);border-radius:50px;font-size:.82rem;font-weight:700;color:var(--text-mid);transition:all var(--transition); }
+    .social-btn:hover { border-color:var(--green);color:var(--green); }
+
+    .contact-form-block { background:var(--white); }
+    .contact-form-block h2 { margin-bottom:8px; }
+    .contact-form-block > p { color:var(--text-mid);margin-bottom:32px; }
+    .form-row { display:grid;grid-template-columns:1fr 1fr;gap:16px; }
+    .form-full { grid-column:1/-1; }
+    .subject-pills { display:flex;flex-wrap:wrap;gap:8px;margin-bottom:4px; }
+    .subject-pill { padding:7px 16px;border:1.5px solid var(--border);border-radius:40px;font-size:.8rem;font-weight:700;cursor:pointer;transition:all .2s; }
+    .subject-pill.selected, .subject-pill:hover { border-color:var(--green);background:var(--green-light);color:var(--green); }
+
+    .rdv-cta-block { background:linear-gradient(135deg,var(--green),var(--green-dark));border-radius:var(--radius-xl);padding:40px;text-align:center;margin-top:32px; }
+    .rdv-cta-block h3 { color:var(--white);margin-bottom:10px; }
+    .rdv-cta-block p { color:rgba(255,255,255,.72);font-size:.9rem;margin-bottom:20px;line-height:1.65; }
+
+    .map-block { border-radius:var(--radius-xl);overflow:hidden;height:360px;margin-top:64px;background:var(--cream);display:flex;align-items:center;justify-content:center; }
+    .map-placeholder { text-align:center;color:var(--text-light); }
+    .map-placeholder p { margin-top:8px;font-size:.9rem; }
+
+    @media(max-width:860px){ .contact-grid{grid-template-columns:1fr;} .form-row{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+  <div id="navbar-mount"></div>
+
+  <section class="page-hero page-hero--centered" style="padding-bottom:56px;">
+    <div class="container">
+      <div class="page-hero__inner">
+        <div class="page-hero__content">
+          <div class="breadcrumb"><a href="index.html">Accueil</a><span>/</span><span>Contact</span></div>
+          <span class="tag">Prenons Contact</span>
+          <h1>Commençons votre<br>parcours ensemble</h1>
+          <p>Séance découverte en présentiel à Levallois-Perret ou en visioconférence. Réponse sous 24h.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="contact-grid">
+        <!-- Infos -->
+        <div class="contact-info-block reveal-left">
+          <span class="tag">Coordonnées</span>
+          <h2>Où &amp; Comment<br>me trouver</h2>
+          <p>Mon cabinet est situé en plein cœur de Levallois-Perret, facilement accessible depuis Paris.</p>
+          <div class="info-list" id="info-list"></div>
+          <div class="rdv-cta-block">
+            <h3>Réservez en ligne<br>24h/24, 7j/7</h3>
+            <p>Choisissez votre créneau directement dans mon agenda en ligne.</p>
+            <a id="rdv-btn" href="#" target="_blank" rel="noopener" class="btn btn--white">📅 Choisir mon créneau</a>
+          </div>
+          <div class="social-row">
+            <a id="social-ig" href="#" target="_blank" rel="noopener" class="social-btn">📷 Instagram</a>
+            <a id="social-fb" href="#" target="_blank" rel="noopener" class="social-btn">👍 Facebook</a>
+            <a id="social-li" href="#" target="_blank" rel="noopener" class="social-btn">💼 LinkedIn</a>
+          </div>
+        </div>
+
+        <!-- Formulaire -->
+        <div class="contact-form-block reveal-right">
+          <span class="tag">Message Direct</span>
+          <h2>Envoyez-moi<br>un message</h2>
+          <p>Pour toute question, demande de devis entreprise ou simplement pour faire connaissance.</p>
+          <form id="contact-form" novalidate>
+            <div style="display:flex;flex-direction:column;gap:18px;">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="prenom">Prénom *</label>
+                  <input class="form-input" type="text" id="prenom" name="prenom" placeholder="Votre prénom" required/>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="nom">Nom *</label>
+                  <input class="form-input" type="text" id="nom" name="nom" placeholder="Votre nom" required/>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="email">Email *</label>
+                <input class="form-input" type="email" id="email" name="email" placeholder="votre@email.fr" required/>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="tel">Téléphone</label>
+                <input class="form-input" type="tel" id="tel" name="tel" placeholder="06 XX XX XX XX"/>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Sujet</label>
+                <div class="subject-pills" id="subject-pills">
+                  <span class="subject-pill" data-val="rdv">Prise de RDV</span>
+                  <span class="subject-pill" data-val="info">Informations</span>
+                  <span class="subject-pill" data-val="entreprise">Entreprise</span>
+                  <span class="subject-pill" data-val="autre">Autre</span>
+                </div>
+                <input type="hidden" name="sujet" id="sujet-hidden"/>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="message">Message *</label>
+                <textarea class="form-input form-textarea" id="message" name="message" placeholder="Décrivez votre situation, vos objectifs ou vos questions…" required></textarea>
+              </div>
+              <button type="submit" class="btn btn--primary btn--lg" style="width:100%;justify-content:center;">
+                Envoyer mon message ✉️
+              </button>
+              <p style="font-size:.75rem;color:var(--text-light);text-align:center;">🔒 Vos données restent confidentielles et ne sont jamais partagées.</p>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Map placeholder -->
+      <div class="map-block">
+        <div class="map-placeholder">
+          <div style="font-size:2.5rem;">📍</div>
+          <p id="map-address"></p>
+          <a id="map-link" href="#" target="_blank" rel="noopener" class="btn btn--outline btn--sm" style="margin-top:16px;">Ouvrir dans Google Maps</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-mount"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/components.js"></script>
+  <script>
+    const cfg = SITE_CONFIG;
+
+    document.getElementById('rdv-btn').href = cfg.booking.url;
+    document.getElementById('social-ig').href = cfg.social.instagram || '#';
+    document.getElementById('social-fb').href = cfg.social.facebook || '#';
+    document.getElementById('social-li').href = cfg.social.linkedin || '#';
+
+    const mapAddress = `${cfg.contact.address}, ${cfg.contact.postalCode} ${cfg.contact.city}`;
+    document.getElementById('map-address').textContent = mapAddress;
+    document.getElementById('map-link').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapAddress)}`;
+
+    document.getElementById('info-list').innerHTML = `
+      <div class="info-item">
+        <div class="info-icon">📍</div>
+        <div><h4>Adresse</h4><p>${cfg.contact.address}<br>${cfg.contact.postalCode} ${cfg.contact.city}</p></div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">📞</div>
+        <div><h4>Téléphone</h4><a href="tel:${cfg.contact.phoneTel}">${cfg.contact.phone}</a></div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">✉️</div>
+        <div><h4>Email</h4><a href="mailto:${cfg.contact.email}">${cfg.contact.email}</a></div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">🕐</div>
+        <div><h4>Horaires</h4><p>${cfg.contact.hours}</p></div>
+      </div>
+    `;
+
+    // Subject pills
+    document.querySelectorAll('.subject-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('.subject-pill').forEach(p => p.classList.remove('selected'));
+        pill.classList.add('selected');
+        document.getElementById('sujet-hidden').value = pill.dataset.val;
+      });
+    });
+
+    renderNavbar('contact');
+    renderFooter();
+    setTimeout(initReveal, 50);
+  </script>
+</body>
+</html>

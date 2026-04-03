@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>À Propos | Glow Naturo</title>
+  <meta name="description" content="Découvrez le parcours d'Elisenda Philippe — ex-cadre finance, mère, naturopathe et sophrologue certifiée à Levallois-Perret."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <style>
+    .about-hero-grid { display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center; }
+    .about-hero__img { width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center top;border-radius:var(--radius-xl); }
+    .about-hero__content h1 { margin-bottom:22px; }
+    .about-hero__content p { color:var(--text-mid);line-height:1.82;margin-bottom:18px; }
+
+    .timeline { display:flex;flex-direction:column;gap:0; }
+    .timeline-item { display:grid;grid-template-columns:80px 1fr;gap:24px;padding-bottom:36px;position:relative; }
+    .timeline-item:not(:last-child)::before { content:'';position:absolute;left:39px;top:44px;bottom:0;width:2px;background:var(--border); }
+    .timeline-dot { width:40px;height:40px;border-radius:50%;background:var(--green);color:var(--white);display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700;flex-shrink:0;box-shadow:0 0 0 4px var(--green-light); }
+    .timeline-content { padding-top:8px; }
+    .timeline-year { font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:4px; }
+    .timeline-content h3 { font-size:1.05rem;margin-bottom:6px;font-weight:700; }
+    .timeline-content p { font-size:.9rem;color:var(--text-mid);line-height:1.65; }
+
+    .values-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:24px; }
+    .value-card { background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:32px 24px;text-align:center; }
+    .value-card__icon { font-size:2rem;margin-bottom:16px; }
+    .value-card h3 { margin-bottom:10px;font-size:1.1rem; }
+    .value-card p { font-size:.88rem;color:var(--text-mid);line-height:1.65; }
+
+    .certif-grid { display:grid;grid-template-columns:repeat(2,1fr);gap:16px; }
+    .certif-item { display:flex;align-items:flex-start;gap:14px;padding:20px;background:var(--white);border:1px solid var(--border);border-radius:var(--radius); }
+    .certif-check { color:var(--green);font-size:1.1rem;flex-shrink:0;margin-top:1px; }
+    .certif-item p { font-size:.9rem;color:var(--text-mid);line-height:1.55; }
+
+    @media(max-width:860px){ .about-hero-grid{grid-template-columns:1fr;} .values-grid{grid-template-columns:1fr;} .certif-grid{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+  <div id="navbar-mount"></div>
+
+  <!-- Page Hero -->
+  <section class="page-hero" style="padding-bottom:0;">
+    <div class="container">
+      <div class="about-hero-grid">
+        <div class="about-hero__content reveal-left">
+          <div class="breadcrumb"><a href="index.html">Accueil</a><span>/</span><span>À Propos</span></div>
+          <span class="tag">Mon Histoire</span>
+          <h1 id="about-name">Elisenda Philippe</h1>
+          <p id="about-title-text" style="color:var(--gold);font-weight:700;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:24px;"></p>
+          <p id="bio-short"></p>
+          <p id="bio-long"></p>
+          <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:28px;">
+            <a id="rdv-btn" href="#" target="_blank" rel="noopener" class="btn btn--primary">📅 Prendre Rendez-vous</a>
+            <a href="contact.html" class="btn btn--outline">Me contacter</a>
+          </div>
+        </div>
+        <div class="reveal-right" style="padding-bottom:0;">
+          <img id="about-img" src="" alt="" class="about-hero__img" width="500" height="667" loading="eager"/>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <div class="section--alt" style="padding:48px 0;">
+    <div class="container">
+      <div id="stats-row" style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center;"></div>
+    </div>
+  </div>
+
+  <!-- Timeline -->
+  <section class="section" aria-labelledby="parcours-h2">
+    <div class="container" style="max-width:800px;">
+      <header class="section-header reveal">
+        <span class="tag">Mon Parcours</span>
+        <h2 id="parcours-h2">De la finance<br>au bien-être</h2>
+      </header>
+      <div class="timeline reveal">
+        <div class="timeline-item">
+          <div class="timeline-dot">🎓</div>
+          <div class="timeline-content">
+            <div class="timeline-year">1990s – 2000s</div>
+            <h3>Études et premiers pas en finance</h3>
+            <p>Diplômée en finance et gestion, je rejoins le monde corporate avec passion et ambition. 16 ans dédiés aux marchés financiers, tout en cultivant en parallèle une passion pour le bien-être transmise par ma mère.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot">💡</div>
+          <div class="timeline-content">
+            <div class="timeline-year">Le Déclic</div>
+            <h3>La naissance de mon fils — tout change</h3>
+            <p>La maternité a été un tournant décisif. J'ai compris que notre capital santé est notre bien le plus précieux. Cette prise de conscience a été le point de départ de ma reconversion.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot">🌿</div>
+          <div class="timeline-content">
+            <div class="timeline-year">Formation</div>
+            <h3>Certifications en naturopathie et sophrologie</h3>
+            <p>Je me forme intensivement à la naturopathie, à la sophrologie caycédienne, puis à la thérapie EMDR et au coaching professionnel. Une reconversion totale, mais une évidence absolue.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot">✨</div>
+          <div class="timeline-content">
+            <div class="timeline-year">Aujourd'hui</div>
+            <h3>Glow Naturo — mon cabinet à Levallois-Perret</h3>
+            <p>Mon cabinet est un espace de confiance où chaque personne est accueillie dans sa globalité. Je combine la rigueur du monde professionnel que j'ai connu et la douceur de l'approche naturelle.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Valeurs -->
+  <section class="section section--alt" aria-labelledby="valeurs-h2">
+    <div class="container">
+      <header class="section-header reveal">
+        <span class="tag">Ma Philosophie</span>
+        <h2 id="valeurs-h2">Mes valeurs au cœur<br>de chaque accompagnement</h2>
+      </header>
+      <div class="values-grid">
+        <div class="value-card reveal delay-1">
+          <div class="value-card__icon">💚</div>
+          <h3>Approche globale</h3>
+          <p>Je considère la personne dans sa totalité : corps, esprit et émotions sont indissociables. Chaque accompagnement est unique.</p>
+        </div>
+        <div class="value-card reveal delay-2">
+          <div class="value-card__icon">🤝</div>
+          <h3>Bienveillance</h3>
+          <p>Mon cabinet est un espace de confiance absolu. Aucun jugement, une écoute totale et un respect profond de chaque parcours de vie.</p>
+        </div>
+        <div class="value-card reveal delay-3">
+          <div class="value-card__icon">🎯</div>
+          <h3>Résultats concrets</h3>
+          <p>La rigueur de mon background professionnel se traduit par des objectifs clairs et un suivi mesurable de votre progression.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certifications -->
+  <section class="section" aria-labelledby="certifs-h2">
+    <div class="container" style="max-width:860px;">
+      <header class="section-header reveal">
+        <span class="tag">Certifications</span>
+        <h2 id="certifs-h2">Formations &amp; Diplômes</h2>
+      </header>
+      <div class="certif-grid" id="certif-grid"></div>
+    </div>
+  </section>
+
+  <!-- Témoignages -->
+  <section class="section section--alt">
+    <div class="container">
+      <header class="section-header reveal">
+        <span class="tag">Témoignages</span>
+        <h2>Ce qu'ils disent de moi</h2>
+      </header>
+      <div class="carousel-wrap">
+        <div class="carousel-track" id="testimonials-track"></div>
+      </div>
+      <div class="carousel-nav" id="testimonials-nav"></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section section--green" style="text-align:center;">
+    <div class="container">
+      <h2 style="color:var(--white);margin-bottom:18px;">Envie de me rencontrer ?</h2>
+      <p style="color:rgba(255,255,255,.72);max-width:440px;margin:0 auto 32px;line-height:1.75;">La première séance est une rencontre — sans engagement, sans pression.</p>
+      <a id="cta-rdv" href="#" target="_blank" rel="noopener" class="btn btn--white btn--lg">📅 Réserver ma séance</a>
+    </div>
+  </section>
+
+  <div id="footer-mount"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/components.js"></script>
+  <script>
+    const cfg = SITE_CONFIG;
+    document.getElementById('bio-short').textContent = cfg.practitioner.shortBio;
+    document.getElementById('bio-long').textContent = cfg.practitioner.longBio;
+    document.getElementById('about-title-text').textContent = cfg.practitioner.title;
+    document.getElementById('about-img').src = cfg.practitioner.photo;
+    document.getElementById('about-img').alt = cfg.practitioner.name;
+    document.getElementById('rdv-btn').href = cfg.booking.url;
+    document.getElementById('cta-rdv').href = cfg.booking.url;
+
+    document.getElementById('stats-row').innerHTML = cfg.stats.map(s => `
+      <div class="reveal">
+        <div style="font-family:var(--font-title);font-size:2.8rem;font-weight:500;color:var(--green);line-height:1;">${s.value}</div>
+        <div style="font-size:.78rem;color:var(--text-light);letter-spacing:.06em;margin-top:6px;">${s.label}</div>
+      </div>
+    `).join('');
+
+    document.getElementById('certif-grid').innerHTML = cfg.practitioner.certifications.map(c => `
+      <div class="certif-item reveal">
+        <span class="certif-check">✓</span>
+        <p>${c}</p>
+      </div>
+    `).join('');
+
+    renderNavbar('about');
+    renderTestimonials('testimonials-track');
+    initCarousel('testimonials-track', 'testimonials-nav');
+    renderFooter();
+    setTimeout(initReveal, 50);
+  </script>
+</body>
+</html>

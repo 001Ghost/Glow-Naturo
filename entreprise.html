@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Bien-être en Entreprise | Glow Naturo</title>
+  <meta name="description" content="Workshops, conférences et programmes bien-être en entreprise. Prévention du burn-out, gestion du stress collectif et cohésion d'équipe."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <style>
+    .hero-enterprise {
+      background:linear-gradient(135deg,var(--dark) 0%,var(--dark-2) 100%);
+      padding:calc(var(--nav-h) + 80px) 0 80px;
+      position:relative;overflow:hidden;
+    }
+    .hero-enterprise::before{content:'🌿';position:absolute;right:-40px;top:50%;transform:translateY(-50%);font-size:20rem;opacity:.04;pointer-events:none;}
+    .hero-enterprise__inner{max-width:680px;}
+    .hero-enterprise h1{color:var(--white);margin-bottom:22px;}
+    .hero-enterprise p{color:rgba(255,255,255,.68);font-size:1.1rem;line-height:1.78;margin-bottom:36px;}
+    .client-logos{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;}
+    .client-logo{padding:6px 16px;border:1px solid rgba(255,255,255,.15);border-radius:40px;font-size:.75rem;font-weight:700;letter-spacing:.07em;color:rgba(255,255,255,.5);}
+
+    .enterprise-services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
+    .ent-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-xl);padding:36px 32px;transition:all var(--transition);}
+    .ent-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:transparent;}
+    .ent-card__icon{font-size:2rem;margin-bottom:18px;}
+    .ent-card h3{margin-bottom:12px;}
+    .ent-card p{font-size:.92rem;color:var(--text-mid);line-height:1.72;}
+
+    .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+    .why-item{text-align:center;padding:28px 20px;}
+    .why-item__number{font-family:var(--font-title);font-size:3rem;font-weight:500;color:var(--green);line-height:1;margin-bottom:12px;}
+    .why-item h3{margin-bottom:8px;font-size:1rem;}
+    .why-item p{font-size:.88rem;color:var(--text-mid);line-height:1.65;}
+
+    .process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative;}
+    .process-steps::before{content:'';position:absolute;top:22px;left:10%;right:10%;height:2px;background:var(--border);z-index:0;}
+    .proc-step{text-align:center;position:relative;z-index:1;}
+    .proc-step__dot{width:44px;height:44px;border-radius:50%;background:var(--green);color:var(--white);font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:.9rem;}
+    .proc-step h3{font-size:.95rem;margin-bottom:6px;}
+    .proc-step p{font-size:.82rem;color:var(--text-mid);line-height:1.55;}
+
+    .contact-enterprise{background:var(--gold-light);border-radius:var(--radius-xl);padding:56px 72px;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;}
+    .contact-enterprise h2{margin-bottom:14px;}
+    .contact-enterprise p{color:var(--text-mid);line-height:1.75;}
+
+    @media(max-width:860px){.enterprise-services-grid{grid-template-columns:1fr;}.why-grid{grid-template-columns:1fr;}.process-steps{grid-template-columns:1fr 1fr;}.process-steps::before{display:none;}.contact-enterprise{grid-template-columns:1fr;padding:40px 28px;}}
+    @media(max-width:540px){.process-steps{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+  <div id="navbar-mount"></div>
+
+  <!-- Hero dark -->
+  <section class="hero-enterprise">
+    <div class="container">
+      <div class="hero-enterprise__inner">
+        <div class="breadcrumb" style="--text-light:rgba(255,255,255,.35);"><a href="index.html" style="color:rgba(255,255,255,.5);">Accueil</a><span style="opacity:.3;">/</span><span style="color:rgba(255,255,255,.4);">En Entreprise</span></div>
+        <span class="tag">Pour les Entreprises</span>
+        <h1>Le bien-être,<br>moteur de votre<br>performance</h1>
+        <p>Parce qu'une équipe sereine est une équipe performante. J'interviens dans vos locaux avec des programmes sur-mesure adaptés à votre culture et vos enjeux.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:14px;">
+          <a id="cta-devis" href="#contact-enterprise" class="btn btn--gold btn--lg">Demander un devis gratuit</a>
+          <a id="cta-rdv" href="#" target="_blank" rel="noopener" class="btn btn--white-outline btn--lg">📅 Prendre RDV</a>
+        </div>
+        <div class="client-logos" id="client-logos"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pourquoi -->
+  <section class="section">
+    <div class="container">
+      <header class="section-header reveal">
+        <span class="tag">Les Chiffres</span>
+        <h2>Le stress au travail coûte<br>cher — à l'humain et à l'entreprise</h2>
+      </header>
+      <div class="why-grid">
+        <div class="why-item reveal delay-1">
+          <div class="why-item__number">3,4M</div>
+          <h3>Français en burn-out sévère</h3>
+          <p>Selon l'INRS, le coût du stress professionnel représente entre 2 et 3 milliards d'euros/an.</p>
+        </div>
+        <div class="why-item reveal delay-2">
+          <div class="why-item__number">-34%</div>
+          <h3>De productivité en cas de stress</h3>
+          <p>Un collaborateur stressé est jusqu'à 34% moins productif. Le bien-être n'est pas un luxe — c'est un investissement.</p>
+        </div>
+        <div class="why-item reveal delay-3">
+          <div class="why-item__number">+21%</div>
+          <h3>De rentabilité avec des équipes engagées</h3>
+          <p>Gallup 2023 : les entreprises avec un fort engagement de leurs équipes surpassent leurs concurrents de 21%.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section section--alt" aria-labelledby="ent-services-h2">
+    <div class="container">
+      <header class="section-header reveal">
+        <span class="tag">Nos Programmes</span>
+        <h2 id="ent-services-h2">Des interventions adaptées<br>à vos besoins</h2>
+      </header>
+      <div class="enterprise-services-grid" id="ent-services-grid"></div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="section" aria-labelledby="process-h2">
+    <div class="container">
+      <header class="section-header reveal">
+        <span class="tag">Comment ça marche</span>
+        <h2 id="process-h2">De la demande à l'intervention</h2>
+      </header>
+      <div class="process-steps">
+        <div class="proc-step reveal delay-1">
+          <div class="proc-step__dot">1</div>
+          <h3>Échange découverte</h3>
+          <p>Appel ou réunion gratuit pour comprendre vos besoins, votre culture d'entreprise et vos objectifs.</p>
+        </div>
+        <div class="proc-step reveal delay-2">
+          <div class="proc-step__dot">2</div>
+          <h3>Proposition sur-mesure</h3>
+          <p>Je vous soumets un programme personnalisé avec planning, contenus et tarifs détaillés.</p>
+        </div>
+        <div class="proc-step reveal delay-3">
+          <div class="proc-step__dot">3</div>
+          <h3>Intervention</h3>
+          <p>J'interviens dans vos locaux ou en visioconférence. Formats flexibles, horaires adaptés.</p>
+        </div>
+        <div class="proc-step reveal delay-4">
+          <div class="proc-step__dot">4</div>
+          <h3>Bilan &amp; suivi</h3>
+          <p>Rapport post-intervention, mesure de satisfaction et recommandations pour la suite.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Témoignages -->
+  <section class="section section--alt">
+    <div class="container">
+      <header class="section-header reveal">
+        <span class="tag">Retours</span>
+        <h2>Ils nous font confiance</h2>
+      </header>
+      <div class="carousel-wrap">
+        <div class="carousel-track" id="testimonials-track"></div>
+      </div>
+      <div class="carousel-nav" id="testimonials-nav"></div>
+    </div>
+  </section>
+
+  <!-- Contact form enterprise -->
+  <section class="section" id="contact-enterprise">
+    <div class="container">
+      <div class="contact-enterprise reveal">
+        <div>
+          <span class="tag">Devis Gratuit</span>
+          <h2>Discutons de votre projet bien-être</h2>
+          <p>Remplissez ce formulaire et je vous recontacte sous 24h avec une proposition adaptée à votre entreprise.</p>
+          <div style="margin-top:24px;display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;align-items:center;gap:10px;font-size:.9rem;color:var(--text-mid);">✓ Échange de découverte gratuit et sans engagement</div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:.9rem;color:var(--text-mid);">✓ Programme personnalisé selon votre budget</div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:.9rem;color:var(--text-mid);">✓ Intervention en Île-de-France et en distanciel</div>
+          </div>
+        </div>
+        <form id="contact-form" novalidate>
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="prenom">Prénom *</label>
+                <input class="form-input" type="text" id="prenom" name="prenom" required/>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="nom">Nom *</label>
+                <input class="form-input" type="text" id="nom" name="nom" required/>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="entreprise">Entreprise *</label>
+              <input class="form-input" type="text" id="entreprise" name="entreprise" required placeholder="Nom de votre entreprise"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="email">Email professionnel *</label>
+              <input class="form-input" type="email" id="email" name="email" required placeholder="prenom@entreprise.fr"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="effectif">Effectif concerné</label>
+              <select class="form-input form-select" id="effectif" name="effectif">
+                <option value="">Sélectionner…</option>
+                <option>5–15 personnes</option>
+                <option>15–50 personnes</option>
+                <option>50–200 personnes</option>
+                <option>200+ personnes</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="message-ent">Votre projet *</label>
+              <textarea class="form-input form-textarea" id="message-ent" name="message" required placeholder="Décrivez votre projet, vos objectifs, votre calendrier souhaité…"></textarea>
+            </div>
+            <button type="submit" class="btn btn--gold" style="width:100%;justify-content:center;">Envoyer ma demande de devis</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-mount"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/components.js"></script>
+  <script>
+    const cfg = SITE_CONFIG;
+    document.getElementById('cta-rdv').href = cfg.booking.url;
+
+    document.getElementById('client-logos').innerHTML = cfg.enterprise.clients.map(c =>
+      `<span class="client-logo">${c}</span>`
+    ).join('');
+
+    document.getElementById('ent-services-grid').innerHTML = cfg.enterprise.services.map((s,i) => `
+      <div class="ent-card reveal delay-${(i%2)+1}">
+        <div class="ent-card__icon">${s.icon}</div>
+        <h3>${s.title}</h3>
+        <p>${s.desc}</p>
+      </div>
+    `).join('');
+
+    renderNavbar('enterprise');
+    renderTestimonials('testimonials-track');
+    initCarousel('testimonials-track', 'testimonials-nav');
+    renderFooter();
+    setTimeout(initReveal, 50);
+  </script>
+</body>
+</html>
